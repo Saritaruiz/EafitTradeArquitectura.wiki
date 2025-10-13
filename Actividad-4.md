@@ -49,17 +49,40 @@ Problemas del enfoque anterior:
 - Dificultad para realizar pruebas unitarias sobre cada algoritmo de ordenamiento.
 - Aumento del acoplamiento y del tamaño del método home.
 
-<html><body>
-<!--StartFragment--><h2 data-start="4994" data-end="5020"> Beneficios obtenidos</h2>
-<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
-Mejora | Descripción
--- | --
-✅ Extensibilidad | Ahora agregar un nuevo criterio de orden (por ejemplo, “mejor calificados”) solo requiere crear una nueva clase que implemente SortStrategy.
-🧠 Código más limpio | La vista home() se mantiene simple y clara.
-🧩 Desacoplamiento | La vista no depende de detalles de cada algoritmo.
-🔍 Facilidad de prueba | Cada estrategia puede probarse individualmente.
-♻️ Reutilización | Las estrategias pueden usarse en otras vistas o APIs (por ejemplo, dentro del chatbot).
+## Ahora (con patrón)
 
-</div></div><!--EndFragment-->
-</body>
-</html>
+```python
+from .strategies.product_sorting import (
+    RecentStrategy, PriceAscStrategy, PriceDescStrategy, PopularityStrategy
+)
+
+def home(request):
+    products = Product.objects.all()
+    sort = request.GET.get('sort', 'recent')
+
+    # Selecciona estrategia de ordenamiento
+    strategies = {
+        'recent': RecentStrategy(),
+        'price_asc': PriceAscStrategy(),
+        'price_desc': PriceDescStrategy(),
+        'popularity': PopularityStrategy(),
+    }
+    strategy = strategies.get(sort, RecentStrategy())
+
+    # Aplica la estrategia seleccionada
+    products = strategy.sort(products)
+
+    return render(request, 'products/home.html', {'products': products})
+```
+
+Beneficios del enfoque anterior:
+- Extensibilidad: Ahora agregar un nuevo criterio de orden (por ejemplo, “mejor calificados”) solo requiere crear una nueva clase que implemente SortStrategy.
+- Código más limpio: La vista home() se mantiene simple y clara.
+- Desacoplamiento: La vista no depende de detalles de cada algoritmo.
+- Reutilización: Las estrategias pueden usarse en otras vistas o APIs (por ejemplo, dentro del chatbot).
+
+
+---
+## Conclusión
+El patrón Strategy permitió refactorizar una lógica rígida en un sistema modular y flexible.
+Gracias a este patrón, el sistema cumple mejor con los principios SOLID, y puede adaptarse a nuevos requerimientos sin riesgo de romper la funcionalidad existente.
