@@ -1,4 +1,4 @@
-# Actividad 4 – Aplicación de Patrón de Diseño en Python
+# Aplicación de Patrón de Diseño en Python
 
 ## Patrón elegido: Strategy Pattern
 
