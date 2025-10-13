@@ -4,7 +4,8 @@
 
 El **Patrón Strategy** permite definir una familia de algoritmos, encapsularlos y hacerlos intercambiables dinámicamente sin modificar el código del cliente.
 
-En nuestro proyecto **EAFIT Trade**, aplicamos este patrón en la funcionalidad de **listado y ordenamiento de productos** dentro de la vista 'home()'.  
+En nuestro proyecto **EAFIT Trade**, aplicamos este patrón en la funcionalidad de **listado y ordenamiento de productos** dentro de la vista 'home()'.
+  
 Antes, la vista tenía condicionales que elegían cómo ordenar los productos (por precio, fecha, popularidad, etc.).  
 Ahora, cada estrategia de ordenamiento está separada en su propia clase, lo que facilita agregar, modificar o eliminar estrategias sin alterar el código principal.
 
@@ -39,6 +40,7 @@ def home(request):
         products = products.order_by('-published_at')
 
     return render(request, 'products/home.html', {'products': products})
+```
 
 Problemas del enfoque anterior:
 
