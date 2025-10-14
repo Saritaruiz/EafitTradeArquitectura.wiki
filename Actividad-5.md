@@ -1,18 +1,18 @@
-📘 Documentación de Cambios — Actividad 5
+# 📘 Documentación de Cambios — Actividad 5
 
 Aplicación de Patrones de Diseño en Django (EafitTrade)
 
-🧩 Patrón 1: Template Method Pattern
-📍 Contexto
+## 🧩 Patrón 1: Template Method Pattern
+### 📍 Contexto
 
 En las vistas CRUD de productos (add_product, edit_product, delete_product) existía lógica repetida: validaciones, mensajes, redirecciones y control de permisos.
 Esto hacía el código menos mantenible y rompía el principio DRY (Don’t Repeat Yourself).
 
-🏗️ Decisión de diseño
+## 🏗️ Decisión de diseño
 
 Se implementó el patrón Template Method, que define el flujo general de un proceso en una clase base y deja que las subclases personalicen pasos específicos.
 
-Objetivos:
+### Objetivos:
 
 Centralizar la lógica común del CRUD.
 
@@ -20,7 +20,7 @@ Permitir personalizar solo los pasos necesarios (GET y POST).
 
 Facilitar la extensión del flujo sin modificar la estructura principal.
 
-⚙️ Estructura implementada
+## ⚙️ Estructura implementada
 ```python
 products/
 ├── views/
@@ -31,7 +31,7 @@ products/
 │   └── ...
 ```
 
-🧱 Clase Base: BaseProductView
+## 🧱 Clase Base: BaseProductView
 
 📍 Ubicación: products/views/base_product_view.py
 
@@ -61,15 +61,15 @@ class BaseProductView(ABC):
 
 Esta clase define el esqueleto del flujo CRUD y las subclases solo implementan la parte variable.
 
-✅ Ventajas obtenidas
+## ✅ Ventajas obtenidas
 
-Reutilización: la clase base gestiona errores y permisos.
+*Reutilización:* la clase base gestiona errores y permisos.
 
-Extensibilidad: es fácil añadir nuevas acciones sin duplicar código.
+*Extensibilidad:* es fácil añadir nuevas acciones sin duplicar código.
 
-Consistencia: todas las vistas CRUD siguen la misma estructura.
+*Consistencia:* todas las vistas CRUD siguen la misma estructura.
 
-Cumple SOLID:
+*Cumple SOLID:*
 
 S: cada vista tiene una única responsabilidad.
 
@@ -77,12 +77,12 @@ O: abierto a extensión, cerrado a modificación.
 
 L: las subclases respetan el comportamiento base.
 
-🧩 Patrón 2: Normalización de modelos en products
-🎯 Objetivo
+## 🧩 Patrón 2: Normalización de modelos en products
+### 🎯 Objetivo
 
 Optimizar el modelo Product mediante la normalización de las entidades relacionadas (Category, Condition, FoodType), siguiendo buenas prácticas de diseño relacional.
 
-📍 Contexto
+## 📍 Contexto
 
 Antes, Product usaba choices estáticos, lo que:
 
@@ -92,7 +92,7 @@ Impedía relaciones y consultas más completas.
 
 Requería modificar el código para añadir o cambiar valores.
 
-⚙️ Implementación
+## ⚙️ Implementación
 ```python
 products/
  ├── modelos_normalizados/
@@ -115,14 +115,14 @@ for tipo in ['Panadería', 'Galletas', 'Repostería', 'Frutas', 'Frituras',
     FoodType.objects.get_or_create(name=tipo)
 ```
 
-✅ Resultados
+## ✅ Resultados
 
-Consistencia: evita errores por datos duplicados o mal escritos.
+*Consistencia:* evita errores por datos duplicados o mal escritos.
 
-Administración flexible: los valores se gestionan desde Django Admin.
+*Administración flexible:* los valores se gestionan desde Django Admin.
 
-Escalabilidad: permite añadir nuevas entidades (como subcategorías) sin alterar el modelo principal.
+*Escalabilidad:* permite añadir nuevas entidades (como subcategorías) sin alterar el modelo principal.
 
-🧩 Conclusión
+## 🧩 Conclusión
 
 La aplicación del Template Method Pattern y la normalización de modelos mejoraron la organización, mantenibilidad y escalabilidad del proyecto EafitTrade, alineándolo con principios de diseño limpio y arquitectura sólida en Django.
