@@ -63,13 +63,13 @@ Esta clase define el esqueleto del flujo CRUD y las subclases solo implementan l
 
 ## ✅ Ventajas obtenidas
 
-*Reutilización:* la clase base gestiona errores y permisos.
+**Reutilización:** la clase base gestiona errores y permisos.
 
-*Extensibilidad:* es fácil añadir nuevas acciones sin duplicar código.
+**Extensibilidad:** es fácil añadir nuevas acciones sin duplicar código.
 
-*Consistencia:* todas las vistas CRUD siguen la misma estructura.
+**Consistencia:** todas las vistas CRUD siguen la misma estructura.
 
-*Cumple SOLID:*
+**Cumple SOLID:**
 
 S: cada vista tiene una única responsabilidad.
 
