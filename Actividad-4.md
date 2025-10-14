@@ -1,6 +1,6 @@
 # Aplicación de Patrón de Diseño en Python
 
-## Patrón elegido: Strategy Pattern
+# Patrón 1: Strategy Pattern
 
 El **Patrón Strategy** permite definir una familia de algoritmos, encapsularlos y hacerlos intercambiables dinámicamente sin modificar el código del cliente.
 
@@ -88,7 +88,7 @@ El patrón Strategy permitió refactorizar una lógica rígida en un sistema mod
 Gracias a este patrón, el sistema cumple mejor con los principios SOLID, y puede adaptarse a nuevos requerimientos sin riesgo de romper la funcionalidad existente.
 
 
-## Patrón 2: Singleton Pattern
+# Patrón 2: Singleton Pattern
 
 El **Patrón Singleton** garantiza que una clase tenga una única instancia en todo el sistema y proporciona un punto de acceso global a ella.
 Su objetivo es controlar la creación de objetos cuando solo debe existir una instancia compartida, optimizando el uso de recursos y evitando configuraciones repetitivas.
