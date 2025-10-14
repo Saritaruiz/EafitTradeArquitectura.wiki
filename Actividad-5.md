@@ -21,6 +21,7 @@ Permitir personalizar solo los pasos necesarios (GET y POST).
 Facilitar la extensión del flujo sin modificar la estructura principal.
 
 ⚙️ Estructura implementada
+```python
 products/
 ├── views/
 │   ├── base_product_view.py      # Clase base (Template Method)
@@ -28,11 +29,13 @@ products/
 │   ├── edit_product_view.py      # Subclase concreta (Update)
 │   ├── delete_product_view.py    # Subclase concreta (Delete)
 │   └── ...
-
+```
 
 🧱 Clase Base: BaseProductView
 
 📍 Ubicación: products/views/base_product_view.py
+
+```python
 from abc import ABC, abstractmethod
 from django.shortcuts import redirect
 from django.contrib import messages
@@ -53,6 +56,8 @@ class BaseProductView(ABC):
 
     @abstractmethod
     def handle_post(self, request, *args, **kwargs): pass
+
+```
 
 Esta clase define el esqueleto del flujo CRUD y las subclases solo implementan la parte variable.
 
@@ -88,25 +93,27 @@ Impedía relaciones y consultas más completas.
 Requería modificar el código para añadir o cambiar valores.
 
 ⚙️ Implementación
+```python
 products/
  ├── modelos_normalizados/
  │   ├── category.py
  │   ├── condition.py
  │   └── food_type.py
  └── models.py
-
+```
 
 Los antiguos campos con choices fueron reemplazados por ForeignKeys a estos modelos normalizados.
 Se reinicializaron las migraciones y base de datos para evitar conflictos.
 
 Carga de datos inicial (ejemplo):
 
+```python
 from products.modelos_normalizados.food_type import FoodType
 
 for tipo in ['Panadería', 'Galletas', 'Repostería', 'Frutas', 'Frituras', 
              'Dulces', 'Helados', 'Snacks', 'Comida rápida', 'Otros']:
     FoodType.objects.get_or_create(name=tipo)
-
+```
 
 ✅ Resultados
 
