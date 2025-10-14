@@ -117,11 +117,11 @@ for tipo in ['Panadería', 'Galletas', 'Repostería', 'Frutas', 'Frituras',
 
 ## ✅ Resultados
 
-*Consistencia:* evita errores por datos duplicados o mal escritos.
+**Consistencia:** evita errores por datos duplicados o mal escritos.
 
-*Administración flexible:* los valores se gestionan desde Django Admin.
+**Administración flexible:** los valores se gestionan desde Django Admin.
 
-*Escalabilidad:* permite añadir nuevas entidades (como subcategorías) sin alterar el modelo principal.
+**Escalabilidad:** permite añadir nuevas entidades (como subcategorías) sin alterar el modelo principal.
 
 ## 🧩 Conclusión
 
