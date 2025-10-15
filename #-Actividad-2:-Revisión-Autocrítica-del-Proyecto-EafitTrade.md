@@ -28,4 +28,4 @@ La aplicación puede ejecutarse en distintos entornos sin dificultades important
 ---
 
 ## Conclusión  
-El proyecto **EafitTrade** demuestra un avance significativo en el desarrollo de un sistema funcional y estable. Aunque se evidencian áreas de mejora, especialmente en pruebas, documentación y optimización, los resultados obtenidos reflejan un proceso de aprendizaje sólido y un producto con potencial de mejora.  
+Nuestro proyecto **EafitTrade** demuestra un avance significativo en el desarrollo de un sistema funcional y estable. Aunque se evidencian áreas de mejora, especialmente en pruebas, documentación y optimización, los resultados obtenidos reflejan un proceso de aprendizaje sólido y un producto con potencial.  
